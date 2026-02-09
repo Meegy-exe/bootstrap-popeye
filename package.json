@@ -1,0 +1,10 @@
+{
+  "name": "hello-world",
+  "description": "Hello World",
+  "version": "0.0.1",
+  "private": true,
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "main": "app.js"
+}
