@@ -3,17 +3,6 @@ Essai et découverte &amp; Docker.
 **Etudiante :** Alison Dehaies - Promo 2027
 
 
-# Fonctionnalités
-* :
-- 
-- 
-
-# Architecture du projet
-Le projet se compose de deux dossiers :
-* 
-* 
-
-
 ------------------------------------------------
           INSTALLATION SOUS LINUX (ubuntu)
 ------------------------------------------------
@@ -96,7 +85,7 @@ docker run -d nginx:1.18
 ### Run sous un port précis
 docker run -d -p 8080:80 nginx
 
-### Accéder au side
+### Accéder au site
 Ne confondez pas le port du container avec le port de l'host.
 Le premier correspond au port sur lequel l'application écoute à l'intérieur du conteneur, et le second est le port sur lequel l'application est accessible depuis l'hôte (et depuis l'extérieur).
 
@@ -150,13 +139,29 @@ docker-compose.yml
 
 ### Service jigglypuff-server (voir en bas pour documentation)
 - Doit construire l'image en utilisant le Dockerfile
-- Doit être au port 3000:8080 (l'hôte)
+- Doit être au port 8080:3000.
 - Définit une variable d'environnement JIGGLYPUUF à shiny (oui le pokémon)
 
 Editer le fichier Docker compose :
 services:
+  jigglypuff-serveur:
+    build: .
+    ports:
+      - "8080:3000"
+    environment:
+      - JIGGLYPUFF=shiny
 
+  nginx:
+    image: nginx:1.24-alpine
+    ports:
+    - "5000:80"
 
+### Lancer la commande
+docker compose up
+
+### Accèder aux sites
+JIGGLYPUFF : http://localhost:8080
+NGINX : http://localhost:5000
 
 -----------------------------------------------
               DOCS UTILES
