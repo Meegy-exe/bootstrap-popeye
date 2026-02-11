@@ -1,0 +1,20 @@
+# Etape 2 du bootstrap
+
+# ici le service est node.js
+services:
+  jigglypuff-serveur:
+# contruit l'image à partir de dockerfile, le . indique le chemin du fichier
+    build: .
+  # déclare le port et accès via http://localhost:8080
+    ports:
+      - "8080:3000"
+      # définit variable d'environnement
+    environment:
+      - JIGGLYPUFF=shiny
+# serveur nginx
+  nginx:
+  # ici on utilise une image déjà construite
+    image: nginx:1.24-alpine
+    # déclare le port et accès via http://localhost:5000
+    ports:
+    - "5000:80"

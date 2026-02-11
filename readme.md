@@ -25,6 +25,8 @@ Pour faire tourner ce projet, vous avez besoin de :
 2. **Un serveur local PHP** (via le terminal).
 3. **Git** (pour cloner le projet)
 
+## Note avant de commencer :
+Ne pas oublier de créer un gitignore. (mdp dans .env, )
 
 
 1. Installation Docker
@@ -115,15 +117,53 @@ docker logs <ID>
 docker logs -f <ID>
 
 
-e3b1c0b961e9
+-----------------------------------------------
+              FAIRE SA PROPRE IMAGE
+-----------------------------------------------
 
-docker exec e3b1c0b961e9 date
+### Configurer Dockerfile :
+FROM debian:bookworm-slim
 
-b9bfd620fe68fd07e3e066a9b1f5f3142c3576ef2812032c94ea8485c67ed856
+RUN apt-get update && apt-get install -y nodejs npm
+
+COPY . .
+
+RUN npm install
+
+EXPOSE 3000
+
+CMD ["node", "app.js"]
+
+### Exécuter Dockerfile
+(prendra environ 20 minutes)
+docker build -t <nom-de-votre-choix> .
+
+### Lancer le conteneur
+docker run -p <votre-port> <nom-de-votre-choix>
+
+### Accéder au site :
+http://localhost:8080
+
+## Docker compose
+### Créer un fichier 
+docker-compose.yml
+
+### Service jigglypuff-server (voir en bas pour documentation)
+- Doit construire l'image en utilisant le Dockerfile
+- Doit être au port 3000:8080 (l'hôte)
+- Définit une variable d'environnement JIGGLYPUUF à shiny (oui le pokémon)
+
+Editer le fichier Docker compose :
+services:
+
+
 
 -----------------------------------------------
               DOCS UTILES
 -----------------------------------------------
+
+NOTES & COURS :
+https://www.canva.com/design/DAHA6QA6Ndw/uI5r3ZQT5BpKZ6kkscRECA/edit?utm_content=DAHA6QA6Ndw&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
 
 INSTALL :
 https://doc.ubuntu-fr.org/docker
@@ -132,3 +172,6 @@ https://doc.ubuntu-fr.org/docker
 COMMANDES DOCKERS :
 https://blog.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
 https://docs.docker.com/reference/cli/docker/
+
+DOCKERS COMPOSE :
+https://blog.stephane-robert.info/docs/conteneurs/orchestrateurs/docker-compose/
